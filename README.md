@@ -10,8 +10,7 @@ diapositiva es una animación que se detiene al terminar y avanza con una tecla.
 
 ## Presentar
 
-No hace falta instalar nada: la presentación está publicada en GitHub Pages (enlace de arriba) y los archivos ya
-generados están en el repositorio. Cada vez que se sube un `ECMP.html` nuevo a `main`, la página se actualiza sola.
+No hace falta instalar nada: los archivos ya generados están en el repositorio.
 
 - **`ECMP.html`** (recomendado): ábrelo en Chrome, Edge o Firefox. Funciona sin internet.
   - `→` o `espacio`: siguiente diapositiva · `←`: anterior
@@ -34,7 +33,7 @@ generados están en el repositorio. Cada vez que se sube un `ECMP.html` nuevo a 
 
 ### Instalación
 
-El script busca el entorno de Python en `~/.venvs/ecmp-manim`, fuera de Dropbox, para no sincronizar cientos de MB:
+El script busca el entorno de Python en `~/.venvs/ecmp-manim`:
 
 ```bash
 python3 -m venv ~/.venvs/ecmp-manim
@@ -77,7 +76,7 @@ rm -rf ~/.cache/ecmp-manim
   | `s00`–`s02` | Portada, el problema y por qué se reparte por flujo |
   | `s03`–`s09` | Las seis fases de ECMP y qué pasa cuando falla un enlace |
   | `s10`–`s13` | ECMP en el centro de datos, sus limitaciones y un resumen |
-  | `s14` | FLARE (una sola diapositiva, porque otro grupo lo presenta) |
+  | `s14` | FLARE |
   | `s15`–`s17` | Comparación, relación con otros protocolos y conclusiones |
 
 - `self.paso("...")` termina una diapositiva. El texto que recibe son las **notas del orador de la diapositiva
