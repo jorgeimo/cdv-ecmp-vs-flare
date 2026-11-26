@@ -6,7 +6,7 @@ Cada método `sXX_...` es una sección. `self.paso("...")` termina una diapositi
 Para generar todo:            ./generar.sh
 Para probar unas secciones:   SOLO=s04,s05 ./generar.sh borrador
 
-Instalación: pip install "manim<0.21" "manim-slides[pyside6]==5.7.0" (manim 0.22 aún no es compatible)
+Instalación: ver README.md (pip install -r requirements.txt; manim 0.22 aún no es compatible)
 """
 
 import os

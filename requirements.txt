@@ -1,3 +1,4 @@
+# manim-slides 5.7 todavía no es compatible con manim 0.22: no actualizar sin probar
+manim==0.20.1
+manim-slides==5.7.0
 numpy
-manim
-manim_slides
