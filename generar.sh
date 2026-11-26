@@ -1,10 +1,10 @@
 #!/bin/bash
 # Genera la presentación.  ./generar.sh           -> versión final (1080p, HTML y PPTX)
 #                          ./generar.sh borrador  -> rápida, baja resolución, solo HTML
-# Los archivos intermedios van a ~/.cache/ecmp-manim para no llenar Dropbox.
+# Usa el entorno de Python de .venv. Los archivos intermedios van a ~/.cache/ecmp-manim.
 set -e
 cd "$(dirname "$0")"
-V="${ECMP_VENV:-$HOME/.venvs/ecmp-manim}/bin"
+V="$PWD/.venv/bin"
 C="$HOME/.cache/ecmp-manim"
 if [ "$1" = "borrador" ]; then Q="--quality=l"; C="$C/borrador"; else Q="--quality=h"; C="$C/final"; fi
 mkdir -p "$C"

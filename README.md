@@ -33,17 +33,12 @@ No hace falta instalar nada: los archivos ya generados están en el repositorio.
 
 ### Instalación
 
-El script busca el entorno de Python en `~/.venvs/ecmp-manim`:
+Crea el entorno de Python en `.venv`, dentro de la carpeta del repositorio. Ahí lo buscan `generar.sh` y el editor
+(`pyrightconfig.json` apunta a ese entorno, así que pyright y Pylance encuentran manim):
 
 ```bash
-python3 -m venv ~/.venvs/ecmp-manim
-~/.venvs/ecmp-manim/bin/pip install -r requirements.txt
-```
-
-Si prefieres otro entorno, indícalo con la variable `ECMP_VENV`:
-
-```bash
-ECMP_VENV=/ruta/a/mi/venv ./generar.sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
 
 ### Uso
