@@ -6,9 +6,12 @@ RFC 2992), cómo se usa en un centro de datos y cómo se compara con FLARE y otr
 Está hecha con [manim](https://www.manim.community/) y [manim-slides](https://manim-slides.eertmans.be/): cada
 diapositiva es una animación que se detiene al terminar y avanza con una tecla.
 
+**Ver en línea:** https://jorgeimo.github.io/cdv-ecmp-vs-flare/
+
 ## Presentar
 
-No hace falta instalar nada: los archivos ya generados están en el repositorio.
+No hace falta instalar nada: la presentación está publicada en GitHub Pages (enlace de arriba) y los archivos ya
+generados están en el repositorio. Cada vez que se sube un `ECMP.html` nuevo a `main`, la página se actualiza sola.
 
 - **`ECMP.html`** (recomendado): ábrelo en Chrome, Edge o Firefox. Funciona sin internet.
   - `→` o `espacio`: siguiente diapositiva · `←`: anterior
