@@ -1,0 +1,3 @@
+numpy
+manim
+manim_slides

@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Render de manim (generar.sh lo deja en ~/.cache, pero por si acaso)
+media/
