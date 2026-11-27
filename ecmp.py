@@ -373,7 +373,8 @@ class ECMP(Slide):
         g = VGroup(grupo(0, 0, "Al armar la\ntabla de rutas", CAMINO[0]), grupo(1, 4, "Con cada paquete", CAMINO[1]),
                    grupo(5, 5, "Cuando cambia\nla red", ROJO))
         self.play(LaggedStart(*[FadeIn(x) for x in g], lag_ratio=0.5), run_time=1.6)
-        self.paso("Fase 1. La hace el protocolo de enrutamiento, por ejemplo OSPF; ECMP no descubre nada por sí mismo. "
+        self.paso("Fase 1. De esto se encarga el protocolo de enrutamiento, por ejemplo OSPF, porque ECMP no descubre "
+                  "caminos por sí mismo. "
                   "También existen caminos más largos, pero como cuestan más no entran.")
         fases = self.barra_fases(0)
         titulo_y_g = [m for m in self.mobjects if m not in tarjetas.get_family() and m is not tarjetas]
@@ -419,8 +420,8 @@ class ECMP(Slide):
         marco = SurroundingRectangle(filas, color=VERDE, buff=0.14, corner_radius=0.1, stroke_width=3.5)
         self.play(Create(marco), run_time=0.6)
         self.play(FadeIn(self.idea("Un destino, cuatro siguientes saltos válidos", VERDE), shift=0.15 * UP), run_time=0.5)
-        self.paso("Fase 2. Llega un paquete a L1. Solo se leen los cinco campos de las cabeceras que identifican "
-                  "la conexión; los datos no importan.")
+        self.paso("Fase 2. Llega un paquete a L1. L1 solo lee los cinco campos de las cabeceras que identifican "
+                  "la conexión, sin mirar los datos.")
         self.limpiar(conservar=[self.fases])
 
     # ---- 5. Fase 2: key --------------------------------------------------
@@ -460,8 +461,8 @@ class ECMP(Slide):
                   *[TransformFromCopy(c[1], v) for c, v in zip(cel, vals)], run_time=0.9)
         self.play(FadeIn(self.idea("Misma conexión → misma key", TINTA, -2.45), shift=0.15 * UP), run_time=0.5)
         self.paso("Fase 3. La key entra a una función hash, por ejemplo CRC16, que da un número entre 0 y 65535. "
-                  "Otro paquete del mismo flujo da exactamente el mismo número, así que no hace falta recordar nada; "
-                  "flujos distintos dan, normalmente, números distintos. Los valores son los del ejemplo del documento.")
+                  "Otro paquete del mismo flujo da exactamente el mismo número, así que no hace falta recordar nada. "
+                  "En cambio, flujos distintos normalmente dan números distintos. Los valores son los del ejemplo del documento.")
         self.limpiar(conservar=[self.fases])
 
     # ---- 6. Fase 3: hash -------------------------------------------------
@@ -551,7 +552,7 @@ class ECMP(Slide):
         idx = {"A": 0, "B": 2, "C": 3}
         self.enviar(red, [(f, idx[f], CAMINO[idx[f]]) for f in orden], sep=0.3, dur=2.0)
         self.play(FadeIn(T("libre", 22, GRIS).next_to(red.S[1], UP, buff=0.07)), run_time=0.4)
-        self.play(FadeIn(self.idea("Cada flujo mantiene su camino; el reparto depende de los hash", TINTA, -2.75),
+        self.play(FadeIn(self.idea("Cada flujo mantiene su camino y el reparto depende solo del hash", TINTA, -2.75),
                          shift=0.15 * UP), run_time=0.5)
         self.paso("Fase 6. ¿Qué pasa si se cae un enlace? L1 quita a S3 de su lista: quedan 3 caminos y el rango se "
                   "divide de nuevo en 3 regiones, de unos 21845 valores.")
@@ -589,7 +590,7 @@ class ECMP(Slide):
             if i != 2:
                 anims.append(barra.regiones[i][1].animate.move_to(rect))
         self.play(*anims, run_time=1.6)
-        self.paso("El hash de B no cambió, pero ahora cae en la región de S2; A y C siguen por el mismo camino. "
+        self.paso("El hash de B no cambió, pero ahora cae en la región de S2, mientras que A y C siguen por el mismo camino. "
                   "Las zonas marcadas son los valores que ahora van por otro spine: un tercio del total. "
                   "A eso el RFC le llama disrupción.")
 
@@ -607,7 +608,7 @@ class ECMP(Slide):
         self.play(LaggedStart(*[Create(z) for z in zonas], lag_ratio=0.3),
                   LaggedStart(*[FadeIn(r) for r in rot], lag_ratio=0.3), run_time=1.0)
         self.play(FadeIn(res, shift=0.15 * UP), run_time=0.4)
-        self.paso("Comparado con las otras dos reglas del RFC: módulo-N es igual de rápida pero mueve 3 de cada 4 flujos; "
+        self.paso("Comparemos con las otras dos reglas del RFC. Módulo-N es igual de rápida, pero mueve 3 de cada 4 flujos. "
                   "HRW mueve lo mínimo, pero cuesta O(N) por paquete.")
         self.limpiar(conservar=[self.fases])
 
@@ -707,8 +708,8 @@ class ECMP(Slide):
         idea2 = self.idea("Cada switch decide por su cuenta, sin controlador central", TINTA, -3.6, 27)
         self.play(FadeIn(idea2), run_time=0.4)
         self.paso("Para tener más ancho de banda basta agregar un spine: aparece un camino nuevo entre cada par de racks. "
-                  "A cambio, al mover las regiones cambia de camino hasta la mitad de los flujos (el peor caso es agregarlo "
-                  "en un extremo; por eso el RFC recomienda el centro).")
+                  "A cambio, al mover las regiones cambia de camino hasta la mitad de los flujos. El peor caso es agregarlo "
+                  "en un extremo, y por eso el RFC recomienda agregarlo en el centro.")
 
         xs5 = np.array([-4.8, -2.4, 0, 2.4, 4.8])
         col5 = "#B0336B"
@@ -812,8 +813,8 @@ class ECMP(Slide):
         self.play(FadeIn(tc), GrowArrow(fc), run_time=0.5)
         self.play(FadeIn(self.idea("ECMP no ve la congestión: sigue repartiendo por igual", ROJO, -2.9),
                          shift=0.15 * UP), run_time=0.5)
-        self.paso("Para cerrar, lo esencial de ECMP: key, hash, región y siguiente salto. Cuatro características: las tres "
-                  "primeras explican por qué se usa tanto; la última explica sus limitaciones.")
+        self.paso("Para cerrar, lo esencial de ECMP: key, hash, región y siguiente salto. Y tiene cuatro características: las "
+                  "tres primeras explican por qué se usa tanto, y la última explica sus limitaciones.")
         self.limpiar()
 
     # ---- 13. Resumen -----------------------------------------------------
@@ -837,8 +838,8 @@ class ECMP(Slide):
                            T(d, 23, TINTA).move_to(f.get_center() + DOWN * 0.32)))
         tar.arrange(RIGHT, buff=0.3).move_to([0, -0.55, 0])
         self.play(LaggedStart(*[FadeIn(t, shift=0.2 * UP) for t in tar], lag_ratio=0.3), run_time=1.6)
-        self.paso("FLARE ataca justo esa última característica. Otro grupo lo presenta a fondo; aquí solo lo necesario para "
-                  "compararlo. TCP manda los paquetes en ráfagas: si entre dos paquetes pasa más de δ, empieza una flowlet nueva. "
+        self.paso("FLARE ataca justo esa última característica. Otro grupo lo presenta a fondo, así que aquí solo "
+                  "vemos lo necesario para compararlo. TCP manda los paquetes en ráfagas: si entre dos paquetes pasa más de δ, empieza una flowlet nueva. "
                   "Si δ es mayor o igual al MTBS, la diferencia de retardo entre el camino más rápido y el más lento, cada flowlet "
                   "puede ir por otro camino sin que los paquetes lleguen desordenados. FLARE la manda al camino con más tokens, "
                   "es decir, al que le falta más para recibir su parte del tráfico.")
@@ -935,7 +936,7 @@ class ECMP(Slide):
             ("Tipo de caminos", "Solo de igual costo", "Cualquiera, con pesos"),
             ("Parámetros", "Ninguno", "δ y medir el MTBS (con pings)"),
             ("Redes asimétricas", "Sigue repartiendo por igual", "Puede rendir aún peor que ECMP"),
-            ("Uso real", "En todos los switches actuales", "Propuesta académica; su idea se reutilizó"),
+            ("Uso real", "En todos los switches actuales", "Propuesta académica que inspiró a otras"),
         ]
         izq, anchos = -6.8, (3.5, 4.4, 5.7)
         bordes = [izq, izq + anchos[0], izq + anchos[0] + anchos[1]]
@@ -966,11 +967,11 @@ class ECMP(Slide):
         cierre = Line([izq, yc, 0], [izq + total, yc, 0], color=TINTA, stroke_width=2)
         self.play(FadeIn(cab), Create(lineas), run_time=0.6)
         self.play(LaggedStart(*[FadeIn(f, shift=0.15 * UP) for f in cuerpo], lag_ratio=0.25), Create(cierre), run_time=2.2)
-        self.play(FadeIn(self.idea("FLARE reparte mejor; ECMP es más simple y ya está en todos los switches", TINTA, -3.4, 25),
+        self.play(FadeIn(self.idea("FLARE reparte mejor, pero ECMP es más simple y ya está en todos los switches", TINTA, -3.4, 25),
                          shift=0.15 * UP), run_time=0.5)
         self.paso("ECMP y FLARE no son los únicos: muchas propuestas posteriores parten de uno de los dos. Las ordenamos según "
-                  "qué tan fino reparten. Las que parten de ECMP: WCMP le da más tráfico a los caminos con más capacidad; Hedera "
-                  "deja los flujos pequeños a ECMP y un controlador central mueve los grandes; MPTCP lo ataca desde los "
+                  "qué tan fino reparten. Primero, las que parten de ECMP. WCMP le da más tráfico a los caminos con más capacidad. "
+                  "Hedera deja los flujos pequeños a ECMP y usa un controlador central para mover los grandes. MPTCP lo ataca desde los "
                   "servidores: abre varias subconexiones y ECMP las manda por caminos distintos.")
         self.limpiar()
 
@@ -1008,13 +1009,13 @@ class ECMP(Slide):
 
         hijos_e = VGroup(
             ficha("WCMP", "como ECMP, pero con regiones\nsegún la capacidad del camino", 0, 1),
-            ficha("Hedera", "ECMP para los flujos pequeños;\nun controlador mueve los grandes", 0, 2),
+            ficha("Hedera", "ECMP con los flujos pequeños y\nun controlador con los grandes", 0, 2),
             ficha("MPTCP", "desde el servidor: varias\nsubconexiones que ECMP reparte", 0, 3),
         )
         r_e = rama(0, [1, 2, 3], C_ECMP)
         self.play(Create(r_e), LaggedStart(*[FadeIn(h, shift=0.2 * RIGHT) for h in hijos_e], lag_ratio=0.25), run_time=1.2)
-        self.paso("Las que retoman la idea de FLARE: CONGA la lleva al centro de datos con un δ de cientos de microsegundos "
-                  "y elige según la congestión que miden los switches; LetFlow muestra que incluso eligiendo al azar el camino "
+        self.paso("Ahora, las que retoman la idea de FLARE. CONGA la lleva al centro de datos con un δ de cientos de "
+                  "microsegundos y elige según la congestión que miden los switches. LetFlow muestra que incluso eligiendo al azar el camino "
                   "de cada flowlet se resuelve gran parte del problema de las redes asimétricas. Y DRILL va al extremo: decide "
                   "paquete por paquete, con la información local de cada switch.")
 
@@ -1040,7 +1041,7 @@ class ECMP(Slide):
         self.titulo("Conclusiones")
         te = self.tarjeta("ECMP", [
             "Sencillo y rápido: O(1), sin estado\ny cada switch decide solo",
-            "No desordena; si cambia la red, mueve\nsolo entre 1/4 y 1/2 de los flujos",
+            "No desordena y, si cambia la red, solo\nmueve entre 1/4 y 1/2 de los flujos",
             "Es la base de las redes leaf-spine",
             ("No ve el tamaño de los flujos\nni la carga de los enlaces", ROJO),
         ], C_ECMP, [-3.4, 0.45, 0], alto=4.4)
@@ -1055,7 +1056,7 @@ class ECMP(Slide):
 
         banda = caja(13.2, 1.1, TINTA, TINTA, 0, 0.16).move_to([0, -2.5, 0])
         t1 = T("Más que reemplazarse, se complementan", 30, WHITE, SEMIBOLD).move_to(banda.get_center() + UP * 0.2)
-        t2 = T("ECMP sigue siendo la base de los centros de datos; las flowlets volvieron en CONGA y LetFlow", 20, "#D5D9E0")
+        t2 = T("ECMP sigue siendo la base de los centros de datos, y las flowlets volvieron en CONGA y LetFlow", 20, "#D5D9E0")
         t2.move_to(banda.get_center() + DOWN * 0.27)
         fuentes = T("Fuentes:  RFC 2992  ·  FLARE (2007)  ·  CONGA (2014)  ·  DRILL (2017)  ·  LetFlow (2017)", 19, GRIS)
         fuentes.move_to([0, -3.5, 0])
