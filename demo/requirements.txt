@@ -1,0 +1,4 @@
+# Misma versión de Mininet que la VM (Debian 13 trae mininet 2.3.0).
+# En la VM se usa el paquete de Debian (sudo apt install mininet), este archivo
+# es para tener autocompletado y revisión de tipos en el editor.
+mininet @ git+https://github.com/mininet/mininet.git@2.3.0
